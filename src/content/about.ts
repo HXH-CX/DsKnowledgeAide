@@ -61,7 +61,7 @@ export const CREATORS: AboutCredit[] = [
     note: '提出需求、整理原始资料、把关题库答案与最终验收体验。',
   },
   {
-    name: 'Qoder AI 编程助手',
+    name: 'Trae AI 编程助手',
     role: '开发协作 / 测试与部署支持',
     note: '负责编码实现、自动化测试、题库审计与线上发布。',
   },

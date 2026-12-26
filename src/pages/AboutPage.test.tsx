@@ -26,6 +26,7 @@ describe('AboutPage', () => {
     expect(screen.getByText(`${QUESTIONS.length} 题`)).toBeTruthy();
     expect(screen.getByRole('heading', { name: '创作者' })).toBeTruthy();
     expect(screen.getByText('吸吸脆筒')).toBeTruthy();
+    expect(screen.getByText('Trae AI 编程助手')).toBeTruthy();
     expect(screen.getByRole('heading', { name: '致敬测试人员名单' })).toBeTruthy();
     expect(screen.getByText('贺小光')).toBeTruthy();
     expect(screen.getByText(/链表可以断/)).toBeTruthy();
