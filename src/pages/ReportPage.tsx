@@ -92,7 +92,7 @@ export function ReportPage() {
     const blob = new Blob([serializeBackup(useAppStore.getState())], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
-    const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
+    const stamp = new Date().toISOString().slice(0, 16).replace(/[^0-9]/g, '');
     link.href = url;
     link.download = `dsknow-backup-${stamp}.json`;
     document.body.appendChild(link);
