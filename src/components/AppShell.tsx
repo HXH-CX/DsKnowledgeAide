@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { to: '/favorites', label: '收藏', end: false },
   { to: '/report', label: '学习报告', end: false },
   { to: '/motivation', label: '刷题激励', end: false },
+  { to: '/links', label: '友情链接', end: false },
   { to: '/about', label: '关于', end: false },
 ];
 

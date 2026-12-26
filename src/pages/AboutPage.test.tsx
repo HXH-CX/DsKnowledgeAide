@@ -36,16 +36,6 @@ describe('AboutPage', () => {
     expect(screen.getByRole('heading', { name: '数据结构黑话翻译器' })).toBeTruthy();
     expect(screen.getByText(/不是你学崩溃了/)).toBeTruthy();
     expect(screen.getByRole('heading', { name: '技术小档案' })).toBeTruthy();
-    expect(screen.getByRole('heading', { name: '友情链接' })).toBeTruthy();
-    const friendLink = screen.getByRole('link', { name: /计组刷题助手/ });
-    expect(friendLink.getAttribute('href')).toBe('https://cop-quiz-f75gxhr5rba.qoder.zone/');
-    expect(friendLink.getAttribute('target')).toBe('_blank');
-    expect(screen.getByRole('link', { name: /镇在画中/ }).getAttribute('href')).toBe(
-      'https://painted-towns-f75gxhr5rba.qoder.zone/',
-    );
-    expect(screen.getByRole('link', { name: /DS-Visu/ }).getAttribute('href')).toBe(
-      'https://37meb78qgkwxcrcbuhb.traesite.cn/',
-    );
     expect(screen.getByRole('link', { name: /开始刷题/ }).getAttribute('href')).toBe('/practice');
     expect(screen.getByRole('link', { name: '查看学习报告' }).getAttribute('href')).toBe('/report');
   });

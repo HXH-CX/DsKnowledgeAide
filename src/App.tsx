@@ -20,6 +20,7 @@ const ReportPage = lazy(() => import('./pages/ReportPage').then((module) => ({ d
 const ReviewPage = lazy(() => import('./pages/ReviewPage').then((module) => ({ default: module.ReviewPage })));
 const MotivationPage = lazy(() => import('./pages/MotivationPage').then((module) => ({ default: module.MotivationPage })));
 const AboutPage = lazy(() => import('./pages/AboutPage').then((module) => ({ default: module.AboutPage })));
+const LinksPage = lazy(() => import('./pages/LinksPage').then((module) => ({ default: module.LinksPage })));
 
 function LazyFallback({ label }: { label: string }) {
   return (
@@ -104,6 +105,7 @@ export function App() {
             <Route path="/review" element={<ReviewPage />} />
             <Route path="/motivation" element={<MotivationPage />} />
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/links" element={<LinksPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Route>

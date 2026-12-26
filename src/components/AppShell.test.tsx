@@ -23,7 +23,7 @@ afterEach(() => {
 });
 
 describe('AppShell', () => {
-  it('移动端菜单可展开、展示 8 个入口并在点击后跳转收起', async () => {
+  it('移动端菜单可展开、展示 9 个入口并在点击后跳转收起', async () => {
     const user = userEvent.setup();
     renderShell();
 
@@ -43,6 +43,7 @@ describe('AppShell', () => {
       '收藏',
       '学习报告',
       '刷题激励',
+      '友情链接',
       '关于',
     ]);
 
