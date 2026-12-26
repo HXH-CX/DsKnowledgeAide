@@ -19,6 +19,7 @@
 ## 目录
 
 - [项目亮点](#项目亮点)
+- [界面预览](#界面预览)
 - [功能详解](#功能详解)
 - [题库概览](#题库概览)
 - [技术架构](#技术架构)
@@ -45,6 +46,30 @@
 - **刷题激励（零后端）**：每日有效刷题去重统计、每日目标 10/20/30/50 可切换、连续打卡与近 7 天记录、17 个纯派生成就徽章，全部离线可用、不上传任何数据。
 - **桌面与手机都可用**：桌面端 ≥1280px 保持双栏与完整导航；窄屏自动切换为汉堡菜单与单列布局，宽表格在卡片内横向滚动；触屏隐藏键盘快捷键提示，小屏表单 16px 字号避免 iOS 自动缩放。
 - **工程化保障**：核心算法全部收敛在 `src/core/` 纯函数中；121 条 Vitest 测试、题库 Zod 校验脚本、内容审计脚本、统一 `npm run verify` 入口与 GitHub Actions CI；首页保持同步首屏，其余路由页面与 Markdown/KaTeX 渲染均按需懒加载。
+
+## 界面预览
+
+| 首页与学习概览 | 章节练习与即时解析 |
+| --- | --- |
+| ![首页与学习概览](docs/screenshots/home.png) | ![章节练习与即时解析](docs/screenshots/practice.png) |
+| 学习报告与近 7 天趋势 | 模拟考试组卷 |
+| ![学习报告与近 7 天趋势](docs/screenshots/report.png) | ![模拟考试组卷](docs/screenshots/exam.png) |
+
+![关于页：数据结构主题](docs/screenshots/about.png)
+
+| 今日复习清单 | 错题笔记与原因筛选 |
+| --- | --- |
+| ![今日复习清单](docs/screenshots/review.png) | ![错题笔记与原因筛选](docs/screenshots/mistakes-notes.png) |
+
+| 刷题激励：打卡与成就 | 移动端首页（390px） |
+| --- | --- |
+| ![刷题激励：打卡与成就](docs/screenshots/motivation-checkin.png) | ![移动端首页](docs/screenshots/mobile-home.png) |
+
+| 移动端章节练习（390px） | 移动端刷题激励（390px） |
+| --- | --- |
+| ![移动端章节练习](docs/screenshots/mobile-practice.png) | ![移动端刷题激励](docs/screenshots/mobile-motivation.png) |
+
+> 错题本、每日复习、收藏、题目搜索、刷题激励与关于页可在[线上站点](https://ds-ka.traesite.cn)直接体验。
 
 ## 功能详解
 
@@ -174,7 +199,7 @@ npm run preview        # 预览构建产物（默认 http://localhost:4173）
 ## 目录结构
 
 ```
-docs/                       需求研究、PRD、技术设计、分享大纲
+docs/                       需求研究、PRD、技术设计、分享大纲与界面截图（screenshots/）
 raw/                        课程原始题库 Markdown（源数据，只读）
 public/images/              题目配图（67 张，本地化引用）
 scripts/validate-bank.mjs   题库校验与分布统计脚本
@@ -256,6 +281,7 @@ npx serve dist     # 或使用任意静态服务器
 
 ## 更新日志
 
+- **2026-12-26 · README 界面预览**：补充桌面端与移动端界面截图（`docs/screenshots/`）。
 - **2026-12-26 · 站点公开访问**：线上站点开放公开访问，访问域名更新为 https://ds-ka.traesite.cn 。
 - **2026-12-26 · 构建告警修复**：修正学习报告导出文件名正则，避免 Tailwind 扫描器误识别为工具类导致的 CSS 压缩告警。
 - **2026-12-26 · 学科迁移：计算机组成原理 → 数据结构**：题库整体替换为数据结构 1065 题（8 章，新增应用题 / 算法设计题 / 程序题，移除计算题）；移除评论区与每周匿名排行榜（及 Supabase / Edge Function / 本地 fake 后端 / 相关测试）；站点品牌、章节、关于页、文案与本地存储键（`dsknow:v1`）切换为数据结构主题；67 张配图本地化；题库字段统一补全并重新审计。
