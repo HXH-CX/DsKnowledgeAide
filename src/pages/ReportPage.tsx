@@ -94,7 +94,7 @@ export function ReportPage() {
     const link = document.createElement('a');
     const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
     link.href = url;
-    link.download = `copknow-backup-${stamp}.json`;
+    link.download = `dsknow-backup-${stamp}.json`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -133,7 +133,7 @@ export function ReportPage() {
       <div>
         <h1 className="text-xl font-semibold sm:text-2xl">学习报告</h1>
         <p className="mt-1 text-sm text-ink-secondary">
-          基于本机全部作答记录（章节练习、模拟考试、错题重练、收藏重练）实时统计；正确率、近 7 天趋势、题型正确率、知识点 Top 与薄弱章节仅统计自动判分题（单选 / 多选 / 判断），填空题与简答 / 计算题单列核对进度。
+          基于本机全部作答记录（章节练习、模拟考试、错题重练、收藏重练）实时统计；正确率、近 7 天趋势、题型正确率、知识点 Top 与薄弱章节仅统计自动判分题（单选 / 多选 / 判断），填空题与主观题单列核对进度。
         </p>
       </div>
 
@@ -214,7 +214,7 @@ export function ReportPage() {
               <div>
                 <h2 className="text-base font-semibold">主观题看答案进度</h2>
                 <p className="mt-1 text-sm text-ink-secondary">
-                  简答 / 计算题不自动判分：首次点击「显示答案」计入进度，不计正确率、知识点 Top 与薄弱判定。
+                  主观题不自动判分：首次点击「显示答案」计入进度，不计正确率、知识点 Top 与薄弱判定。
                 </p>
               </div>
               <div className="sm:text-right">
@@ -287,7 +287,7 @@ export function ReportPage() {
           <section className="mt-6 rounded-card border border-line bg-surface p-4 shadow-card sm:p-6">
             <h2 className="text-base font-semibold">按题型正确率</h2>
             <p className="mt-1 text-sm text-ink-secondary">
-              按题型汇总全部作答记录中的自动判分题；正确率 = 答对次数 ÷ 总作答次数，填空题与简答 / 计算题不计入。
+              按题型汇总全部作答记录中的自动判分题；正确率 = 答对次数 ÷ 总作答次数，填空题与主观题不计入。
             </p>
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
               {report.types.map((row) => (

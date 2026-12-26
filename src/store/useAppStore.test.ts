@@ -16,7 +16,7 @@ beforeEach(() => {
     activeRetry: null,
     activeExam: null,
     examRecords: [],
-    settings: { dailyGoal: 20, leaderboardOptIn: false, leaderboardNickname: '' },
+    settings: { dailyGoal: 20 },
   });
 });
 

@@ -54,6 +54,8 @@ let formulaCount = 0;
 
 function checkText(question, field, value) {
   if (typeof value !== 'string' || value.length === 0) return;
+  // 代码块与行内代码中的 $ 属于代码内容，不按公式分隔符处理
+  value = value.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
   const displayFormulas = [];
   let rest = value.replace(/\$\$([\s\S]*?)\$\$/g, (_, expr) => {
     displayFormulas.push({ expr, display: true });
@@ -158,9 +160,11 @@ for (const question of questions) {
     }
   }
 
-  const stemKey = normalize(question.stem);
+  const stemKey = normalize(
+    [question.stem, ...(question.options ?? []).map((option) => option.text)].join('|'),
+  );
   if (stemSeen.has(stemKey)) {
-    errors.push(`${id}: 题干与 ${stemSeen.get(stemKey)} 重复`);
+    errors.push(`${id}: 题干与选项与 ${stemSeen.get(stemKey)} 重复`);
   } else {
     stemSeen.set(stemKey, id);
   }

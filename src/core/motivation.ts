@@ -1,13 +1,10 @@
 import { isAutoGradedType, isFillType, isSubjectiveType, type Question } from '../content/schema';
-import { LIMITS, addDays, beijingDayKey, beijingWeekStart, moderateContent, validateText } from './commentsRules';
+import { addDays, beijingDayKey } from './date';
 import { chapterStats, overview, type StatsSource } from './stats';
 
 export const DAILY_GOAL_OPTIONS = [10, 20, 30, 50] as const;
 export type DailyGoal = (typeof DAILY_GOAL_OPTIONS)[number];
 export const DEFAULT_DAILY_GOAL: DailyGoal = 20;
-export const DAILY_SCORE_CAP = 100;
-export const WEEKLY_SCORE_CAP = 700;
-export const MAX_REPORT_STREAK_DAYS = 60;
 
 export interface MotivationSource extends StatsSource {
   answerLog: readonly { questionId: string; chapterId: number; correct: boolean; ts: number }[];
@@ -29,20 +26,6 @@ export interface StreakStats {
   longest: number;
   practicedToday: boolean;
   activeDays: number;
-}
-
-export interface WeeklyProgress {
-  weekStart: string;
-  weekEnd: string;
-  score: number;
-  activeDays: number;
-  days: { date: string; label: string; count: number; capped: number; isToday: boolean }[];
-}
-
-export interface LeaderboardReport {
-  score: number;
-  days: number;
-  streakDays: number;
 }
 
 export type AchievementIcon =
@@ -69,8 +52,6 @@ export interface Achievement {
   progress: number;
   unlocked: boolean;
 }
-
-const WEEKDAY_LABELS = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
 
 function dayLabel(dayKey: string): string {
   const [, month, day] = dayKey.split('-').map(Number);
@@ -170,39 +151,6 @@ export function streakStats(source: MotivationSource, bank: readonly Question[],
   return { current, longest: Math.max(longest, current), practicedToday, activeDays: days.length };
 }
 
-export function weeklyProgress(source: MotivationSource, bank: readonly Question[], now = Date.now()): WeeklyProgress {
-  const counts = effectiveDailyCounts(source, bank);
-  const today = beijingDayKey(now);
-  const weekStart = beijingWeekStart(now);
-  const weekEnd = addDays(weekStart, 6);
-  const days: WeeklyProgress['days'] = [];
-  let score = 0;
-  let activeDays = 0;
-  for (let index = 0; index < 7; index += 1) {
-    const date = addDays(weekStart, index);
-    const count = counts.get(date) ?? 0;
-    const capped = Math.min(DAILY_SCORE_CAP, count);
-    score += capped;
-    if (count > 0) activeDays += 1;
-    days.push({ date, label: WEEKDAY_LABELS[index], count, capped, isToday: date === today });
-  }
-  return { weekStart, weekEnd, score, activeDays, days };
-}
-
-export function buildLeaderboardReport(
-  source: MotivationSource,
-  bank: readonly Question[],
-  now = Date.now(),
-): LeaderboardReport {
-  const weekly = weeklyProgress(source, bank, now);
-  const streak = streakStats(source, bank, now);
-  return {
-    score: Math.min(WEEKLY_SCORE_CAP, weekly.score),
-    days: weekly.activeDays,
-    streakDays: Math.min(MAX_REPORT_STREAK_DAYS, streak.current),
-  };
-}
-
 function cappedProgress(current: number, target: number): number {
   if (target <= 0) return 1;
   return Math.max(0, Math.min(1, current / target));
@@ -239,7 +187,7 @@ export function achievements(
     {
       id: 'first-step',
       title: '初来乍到',
-      description: '完成第 1 道题，开启计组复习',
+      description: '完成第 1 道题，开启数据结构复习',
       icon: 'sparkles',
       current: Math.min(summary.uniqueDoneTotal, 1),
       target: 1,
@@ -411,25 +359,4 @@ export function achievementSummary(list: readonly Achievement[]): { unlocked: nu
     unlocked: list.filter((item) => item.unlocked).length,
     total: list.length,
   };
-}
-
-export type NicknameCheck = { ok: true; text: string } | { ok: false; message: string };
-
-export function checkLeaderboardNickname(raw: unknown): NicknameCheck {
-  const result = validateText(raw, {
-    min: LIMITS.leaderboardNicknameMin,
-    max: LIMITS.leaderboardNicknameMax,
-    multiline: false,
-  });
-  if (!result.ok) {
-    return { ok: false, message: `昵称需为 ${LIMITS.leaderboardNicknameMin}–${LIMITS.leaderboardNicknameMax} 个字符。` };
-  }
-  if (!/[A-Za-z0-9\u3400-\u9fff]/u.test(result.text)) {
-    return { ok: false, message: '昵称需包含文字、字母或数字。' };
-  }
-  const moderation = moderateContent({ body: result.text });
-  if (!moderation.allowed) {
-    return { ok: false, message: moderation.suggestion || '昵称未通过合规检测，请修改后重试。' };
-  }
-  return { ok: true, text: result.text };
 }

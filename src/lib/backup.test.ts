@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { PersistedState } from '../store/useAppStore';
 import { BACKUP_MAX_BYTES, BACKUP_VERSION, buildBackup, parseBackup, serializeBackup } from './backup';
 
-const DEFAULT_SETTINGS = { dailyGoal: 20, leaderboardOptIn: false, leaderboardNickname: '' } as const;
+const DEFAULT_SETTINGS = { dailyGoal: 20 } as const;
 
 const sample: PersistedState = {
   version: 7,
@@ -17,7 +17,7 @@ const sample: PersistedState = {
       firstWrongAt: 1700000001000,
       lastWrongAt: 1700000002000,
       reason: 'calculate',
-      note: '补码加法忘记进位',
+      note: '单链表插入忘记更新前驱指针',
     },
     'ch2-061': { wrongCount: 0, streak: 0, firstWrongAt: 1700000003000, lastWrongAt: 1700000003000, manual: true },
   },
@@ -76,7 +76,7 @@ const sample: PersistedState = {
       totalCount: 2,
     },
   ],
-  settings: { dailyGoal: 30, leaderboardOptIn: true, leaderboardNickname: '小明' },
+  settings: { dailyGoal: 30 },
 };
 
 const mistakesWithoutMeta = {
@@ -113,7 +113,7 @@ describe('backup', () => {
       activeRetry: null,
       activeExam: null,
       examRecords: [],
-      settings: { dailyGoal: 20, leaderboardOptIn: false, leaderboardNickname: '' },
+      settings: { dailyGoal: 20 },
     };
     expect(parseBackup(serializeBackup(empty))).toEqual(empty);
   });
@@ -279,9 +279,6 @@ describe('backup', () => {
     );
     expect(() =>
       parseBackup(JSON.stringify({ ...base, settings: { ...sample.settings, dailyGoal: 25 } })),
-    ).toThrow('数据结构不符合备份格式');
-    expect(() =>
-      parseBackup(JSON.stringify({ ...base, settings: { ...sample.settings, leaderboardNickname: 'x'.repeat(13) } })),
     ).toThrow('数据结构不符合备份格式');
     expect(() => parseBackup(JSON.stringify({ ...base, fillSubmitted: undefined }))).toThrow(
       '数据结构不符合备份格式',

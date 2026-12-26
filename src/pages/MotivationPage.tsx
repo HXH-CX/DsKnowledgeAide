@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Award,
@@ -22,14 +22,12 @@ import {
   DAILY_GOAL_OPTIONS,
   achievementSummary,
   achievements,
-  buildLeaderboardReport,
   dailyGoalProgress,
   streakStats,
   type AchievementIcon,
   type DailyGoal,
   type MotivationSource,
 } from '../core/motivation';
-import { LeaderboardPanel } from '../components/LeaderboardPanel';
 import { useAppStore } from '../store/useAppStore';
 import { cn } from '../lib/cn';
 import { PRIMARY_BTN } from '../lib/ui';
@@ -48,8 +46,6 @@ const ACHIEVEMENT_ICONS: Record<AchievementIcon, LucideIcon> = {
   star: Star,
 };
 
-type TabKey = 'checkin' | 'leaderboard';
-
 export function MotivationPage() {
   const answerLog = useAppStore((state) => state.answerLog);
   const mistakes = useAppStore((state) => state.mistakes);
@@ -59,7 +55,6 @@ export function MotivationPage() {
   const examRecords = useAppStore((state) => state.examRecords);
   const settings = useAppStore((state) => state.settings);
   const updateSettings = useAppStore((state) => state.updateSettings);
-  const [tab, setTab] = useState<TabKey>('checkin');
 
   const source = useMemo<MotivationSource>(
     () => ({ answerLog, mistakes, favorites, fillSubmitted, subjectiveViewed, examRecords }),
@@ -70,7 +65,6 @@ export function MotivationPage() {
   const streak = streakStats(source, QUESTIONS);
   const achievementList = achievements(source, QUESTIONS);
   const achievementInfo = achievementSummary(achievementList);
-  const localReport = buildLeaderboardReport(source, QUESTIONS);
 
   const handleGoalChange = (goal: DailyGoal) => {
     updateSettings({ dailyGoal: goal });
@@ -82,7 +76,7 @@ export function MotivationPage() {
         <div>
           <h1 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">刷题激励</h1>
           <p className="mt-1 text-sm text-ink-secondary">
-            每日打卡、成就徽章与可选匿名周榜，给期末复习一点正反馈；打卡与成就全部在本机离线计算。
+            每日打卡与成就徽章，给期末复习一点正反馈；打卡与成就全部在本机离线计算。
           </p>
         </div>
         <Link to="/practice" className={cn(PRIMARY_BTN, 'w-full sm:w-auto')}>
@@ -91,46 +85,7 @@ export function MotivationPage() {
         </Link>
       </div>
 
-      <div role="tablist" aria-label="刷题激励视图" className="flex gap-2 border-b border-line pb-3">
-        <button
-          type="button"
-          role="tab"
-          id="motivation-tab-checkin"
-          aria-selected={tab === 'checkin'}
-          aria-controls="motivation-panel-checkin"
-          onClick={() => setTab('checkin')}
-          className={cn(
-            'inline-flex h-10 items-center gap-1.5 rounded-btn px-4 text-sm transition-colors',
-            tab === 'checkin' ? 'bg-primary font-medium text-white' : 'border border-line bg-surface text-ink-secondary hover:text-ink',
-          )}
-        >
-          <Award size={15} />
-          打卡与成就
-        </button>
-        <button
-          type="button"
-          role="tab"
-          id="motivation-tab-leaderboard"
-          aria-selected={tab === 'leaderboard'}
-          aria-controls="motivation-panel-leaderboard"
-          onClick={() => setTab('leaderboard')}
-          className={cn(
-            'inline-flex h-10 items-center gap-1.5 rounded-btn px-4 text-sm transition-colors',
-            tab === 'leaderboard' ? 'bg-primary font-medium text-white' : 'border border-line bg-surface text-ink-secondary hover:text-ink',
-          )}
-        >
-          <Trophy size={15} />
-          每周排行榜
-        </button>
-      </div>
-
-      {tab === 'checkin' ? (
-        <div
-          id="motivation-panel-checkin"
-          role="tabpanel"
-          aria-labelledby="motivation-tab-checkin"
-          className="space-y-5"
-        >
+      <div className="space-y-5">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
             <section className="rounded-card border border-line bg-surface p-4 shadow-card sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -326,16 +281,7 @@ export function MotivationPage() {
               成就由本机学习记录实时派生，不额外保存进度；连续打卡与单日达标依据历史答题、填空提交与主观题看答案记录计算。清除学习数据或导入备份后会随之重新计算。
             </p>
           </section>
-        </div>
-      ) : (
-        <div
-          id="motivation-panel-leaderboard"
-          role="tabpanel"
-          aria-labelledby="motivation-tab-leaderboard"
-        >
-          <LeaderboardPanel localReport={localReport} />
-        </div>
-      )}
+      </div>
     </div>
   );
 }

@@ -7,7 +7,16 @@ import { CHAPTERS } from '../src/content/chapters.ts';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const bankDir = path.join(root, 'src/content/bank');
 
-const TYPE_LABELS = { single: '单选', multiple: '多选', judge: '判断', fill: '填空', short: '简答', calc: '计算' };
+const TYPE_LABELS = {
+  single: '单选',
+  multiple: '多选',
+  judge: '判断',
+  fill: '填空',
+  short: '简答',
+  applied: '应用',
+  algorithm: '算法',
+  program: '程序',
+};
 const DIFFICULTY_LABELS = { basic: '基础', intermediate: '中等', challenge: '挑战' };
 
 const errors = [];

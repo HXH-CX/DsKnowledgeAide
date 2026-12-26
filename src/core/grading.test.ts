@@ -34,7 +34,9 @@ describe('judge', () => {
     expect(judge(fill, ' 地址 字段 ')).toBe(false);
     expect(judge(fill, '')).toBe(false);
     expect(judge({ type: 'short' }, '任意作答')).toBe(false);
-    expect(judge({ type: 'calc' }, '任意作答')).toBe(false);
+    expect(judge({ type: 'applied' }, '任意作答')).toBe(false);
+    expect(judge({ type: 'algorithm' }, '任意作答')).toBe(false);
+    expect(judge({ type: 'program' }, '任意作答')).toBe(false);
   });
 });
 
@@ -52,7 +54,9 @@ describe('formatUserAnswer', () => {
     expect(formatUserAnswer({ type: 'multiple' }, [])).toBe('未作答');
     expect(formatUserAnswer({ type: 'fill' }, '   ')).toBe('未作答');
     expect(formatUserAnswer({ type: 'short' }, '文字')).toBe('未作答');
-    expect(formatUserAnswer({ type: 'calc' }, '文字')).toBe('未作答');
+    expect(formatUserAnswer({ type: 'applied' }, '文字')).toBe('未作答');
+    expect(formatUserAnswer({ type: 'algorithm' }, '文字')).toBe('未作答');
+    expect(formatUserAnswer({ type: 'program' }, '文字')).toBe('未作答');
   });
 });
 

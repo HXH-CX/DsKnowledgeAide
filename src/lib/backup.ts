@@ -17,8 +17,6 @@ const BACKUP_COLLECTION_LIMITS: Record<string, number> = {
 const settingsSchema = z
   .object({
     dailyGoal: z.union([z.literal(10), z.literal(20), z.literal(30), z.literal(50)]),
-    leaderboardOptIn: z.boolean(),
-    leaderboardNickname: z.string().max(12),
   })
   .strict();
 
@@ -115,7 +113,7 @@ const activePracticeSchema = z
   .object({
     chapterId: z.number().int().min(1).max(8),
     order: z.enum(['sequential', 'random']),
-    typeFilter: z.enum(['all', 'single', 'multiple', 'judge', 'fill', 'short', 'calc']),
+    typeFilter: z.enum(['all', 'single', 'multiple', 'judge', 'fill', 'short', 'applied', 'algorithm', 'program']),
     questionIds: z.array(z.string().min(1)).min(1),
     index: z.number().int().nonnegative(),
     phase: z.enum(['running', 'summary']),

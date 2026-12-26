@@ -20,7 +20,7 @@ function resetStore() {
     activeRetry: null,
     activeExam: null,
     examRecords: [],
-    settings: { dailyGoal: 20, leaderboardOptIn: false, leaderboardNickname: '' },
+    settings: { dailyGoal: 20 },
   });
 }
 
@@ -80,13 +80,13 @@ describe('MistakeBookPage', () => {
     const user = userEvent.setup();
     useAppStore.setState({
       mistakes: {
-        [q1.id]: { ...record, reason: 'calculate', note: '补码加法忘记进位' },
+        [q1.id]: { ...record, reason: 'calculate', note: '哈希冲突处理记错' },
         [q2.id]: { ...record, wrongCount: 1, streak: 0, reason: 'concept' },
       },
     });
     const view = renderPage();
     expect(view.container.textContent).toContain('计算失误');
-    expect(view.container.textContent).toContain('补码加法忘记进位');
+    expect(view.container.textContent).toContain('哈希冲突处理记错');
     expect(screen.getByText(q1.id)).toBeTruthy();
     expect(screen.getByText(q2.id)).toBeTruthy();
 

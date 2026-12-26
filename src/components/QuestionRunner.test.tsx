@@ -20,7 +20,7 @@ function resetStore() {
     activeRetry: null,
     activeExam: null,
     examRecords: [],
-    settings: { dailyGoal: 20, leaderboardOptIn: false, leaderboardNickname: '' },
+    settings: { dailyGoal: 20 },
   });
 }
 
@@ -48,14 +48,14 @@ afterEach(() => {
 describe('QuestionRunner', () => {
   it('单选题点击选项即时判分，答对展示解析并可进入练习小结', async () => {
     const user = userEvent.setup();
-    const question = getQuestionById('ch1-001');
+    const question = getQuestionById('ch1-002');
     if (!question) return;
 
     renderRunner([question]);
-    await user.click(screen.getByRole('button', { name: /操作系统/ }));
+    await user.click(screen.getByRole('button', { name: /逻辑结构/ }));
 
     expect(screen.getByText('回答正确')).toBeTruthy();
-    expect(screen.getByText(/对软、硬件资源进行统一管理的是操作系统/)).toBeTruthy();
+    expect(screen.getByText(/故选 C/)).toBeTruthy();
     const log = useAppStore.getState().answerLog;
     expect(log).toHaveLength(1);
     expect(log[0]).toMatchObject({ questionId: question.id, correct: true, source: 'practice' });
@@ -72,12 +72,12 @@ describe('QuestionRunner', () => {
     if (!question) return;
 
     renderRunner([question]);
-    await user.click(screen.getByRole('button', { name: /价格/ }));
+    await user.click(screen.getByRole('button', { name: /逻辑结构/ }));
 
     expect(screen.getByText('回答错误')).toBeTruthy();
     expect(screen.getByText(question.hint ?? '')).toBeTruthy();
     expect(screen.getByText('先看思路，再展开步骤')).toBeTruthy();
-    expect(screen.queryByText('计算机分类的依据是整机性能。')).toBeNull();
+    expect(screen.queryByText(/故选 B/)).toBeNull();
 
     const state = useAppStore.getState();
     expect(state.answerLog[0]).toMatchObject({ questionId: question.id, correct: false });
@@ -86,16 +86,16 @@ describe('QuestionRunner', () => {
 
   it('填空题提交后不判对错，列出用户答案与内置答案并计入进度', async () => {
     const user = userEvent.setup();
-    const question = getQuestionById('ch1-028');
+    const question = getQuestionById('ch1-088');
     expect(question?.type).toBe('fill');
     if (!question) return;
 
     renderRunner([question]);
-    await user.type(screen.getByRole('textbox'), '汇编');
+    await user.type(screen.getByRole('textbox'), 'O(1)');
     await user.click(screen.getByRole('button', { name: '提交答案' }));
 
     expect(screen.getByText('已提交，请对照内置答案')).toBeTruthy();
-    expect(screen.getByText(/你的答案：汇编/)).toBeTruthy();
+    expect(screen.getByText(/你的答案：O\(1\)/)).toBeTruthy();
     expect(screen.getByText(/内置答案：/)).toBeTruthy();
     expect((screen.getAllByText(question.answerDisplay ?? '').length)).toBeGreaterThan(0);
     expect(screen.queryByText('回答正确')).toBeNull();
@@ -113,12 +113,12 @@ describe('QuestionRunner', () => {
 
   it('支持数字快捷键作答与左右方向键切题', async () => {
     const user = userEvent.setup();
-    const q1 = getQuestionById('ch1-001');
-    const q2 = getQuestionById('ch1-002');
+    const q1 = getQuestionById('ch1-002');
+    const q2 = getQuestionById('ch1-003');
     if (!q1 || !q2) return;
 
     const { container } = renderRunner([q1, q2]);
-    await user.keyboard('1');
+    await user.keyboard('3');
     expect(screen.getByText('回答正确')).toBeTruthy();
 
     await user.keyboard('{ArrowRight}');

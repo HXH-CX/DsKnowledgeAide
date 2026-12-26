@@ -3,12 +3,9 @@ import type { Question } from '../content/schema';
 import {
   achievementSummary,
   achievements,
-  buildLeaderboardReport,
-  checkLeaderboardNickname,
   dailyGoalProgress,
   effectiveDailyCounts,
   streakStats,
-  weeklyProgress,
   type MotivationSource,
 } from './motivation';
 
@@ -161,40 +158,6 @@ describe('motivation：每日有效刷题与打卡', () => {
   });
 });
 
-describe('motivation：每周成绩与上报载荷', () => {
-  it('按北京时间周一至周日累计，单日上限 100、周上限 700', () => {
-    const bigBank = Array.from({ length: 110 }, (_, index) =>
-      objective(`ch1-${String(index + 1).padStart(3, '0')}`, 1),
-    );
-    const monday = at('2026-12-21', 9);
-    const answerLog = [
-      ...bigBank.map((question) => ({ questionId: question.id, chapterId: 1, correct: true, ts: monday })),
-      { questionId: 'ch1-001', chapterId: 1, correct: true, ts: at('2026-12-23', 9) },
-      { questionId: 'ch1-002', chapterId: 1, correct: true, ts: at('2026-12-23', 10) },
-    ];
-    const state = source({ answerLog });
-    const weekly = weeklyProgress(state, bigBank, at('2026-12-25', 12));
-    expect(weekly.weekStart).toBe('2026-12-21');
-    expect(weekly.weekEnd).toBe('2026-12-27');
-    expect(weekly.days.map((day) => day.label)).toEqual(['周一', '周二', '周三', '周四', '周五', '周六', '周日']);
-    expect(weekly.days[0]).toMatchObject({ date: '2026-12-21', count: 110, capped: 100 });
-    expect(weekly.days[2]).toMatchObject({ date: '2026-12-23', count: 2, capped: 2 });
-    expect(weekly.days[4]).toMatchObject({ date: '2026-12-25', isToday: true });
-    expect(weekly.score).toBe(102);
-    expect(weekly.activeDays).toBe(2);
-    expect(buildLeaderboardReport(state, bigBank, at('2026-12-25', 12))).toEqual({ score: 102, days: 2, streakDays: 0 });
-
-    const streakState = source({
-      answerLog: [
-        { questionId: 'ch1-001', chapterId: 1, correct: true, ts: at('2026-12-23', 9) },
-        { questionId: 'ch1-002', chapterId: 1, correct: true, ts: at('2026-12-24', 9) },
-        { questionId: 'ch1-003', chapterId: 1, correct: true, ts: at('2026-12-25', 9) },
-      ],
-    });
-    expect(buildLeaderboardReport(streakState, bigBank, at('2026-12-25', 12))).toEqual({ score: 3, days: 3, streakDays: 3 });
-  });
-});
-
 describe('motivation：成就（纯派生、不落盘）', () => {
   it('空数据时全部未解锁且进度为 0', () => {
     const list = achievements(source(), BANK, at('2026-12-25'));
@@ -295,18 +258,5 @@ describe('motivation：成就（纯派生、不落盘）', () => {
     const perfect = achievements(source({ answerLog: allCorrect }), BANK, at('2026-12-25', 20));
     expect(perfect.find((item) => item.id === 'hundred-correct')).toMatchObject({ current: 100, target: 100, unlocked: true });
     expect(perfect.find((item) => item.id === 'sharp-shooter')).toMatchObject({ unlocked: true });
-  });
-});
-
-describe('motivation：昵称预检（与后端共享规则一致）', () => {
-  it('接受正常昵称并规范化空白，拦截过短过长、纯符号与广告联系方式', () => {
-    expect(checkLeaderboardNickname('  小明  ')).toEqual({ ok: true, text: '小明' });
-    expect(checkLeaderboardNickname('匿名同学#a1b2')).toEqual({ ok: true, text: '匿名同学#a1b2' });
-    expect(checkLeaderboardNickname('小')).toMatchObject({ ok: false });
-    expect(checkLeaderboardNickname('小明小明小明小明小明小明小明')).toMatchObject({ ok: false });
-    expect(checkLeaderboardNickname('😀😀')).toMatchObject({ ok: false });
-    const blocked = checkLeaderboardNickname('加微信abc');
-    expect(blocked.ok).toBe(false);
-    if (!blocked.ok) expect(blocked.message).not.toContain('加微信abc');
   });
 });

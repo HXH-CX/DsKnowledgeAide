@@ -72,7 +72,16 @@ export function PracticePage() {
   const runnerSession = resumable ? (activePractice ?? undefined) : undefined;
 
   const typeCounts = useMemo(() => {
-    const counts: Record<QuestionType, number> = { single: 0, multiple: 0, judge: 0, fill: 0, short: 0, calc: 0 };
+    const counts: Record<QuestionType, number> = {
+      single: 0,
+      multiple: 0,
+      judge: 0,
+      fill: 0,
+      short: 0,
+      applied: 0,
+      algorithm: 0,
+      program: 0,
+    };
     for (const q of questions) counts[q.type] += 1;
     return counts;
   }, [questions]);
@@ -193,7 +202,7 @@ export function PracticePage() {
               ))}
             </div>
             <p className="mt-2.5 text-xs text-ink-secondary">
-              当前筛选下共 {filtered.length} 题。单选 / 多选 / 判断提交后即时判分；填空题提交后列出你的答案与内置答案自行核对；简答 / 计算题不自动判分，先独立作答，再点「显示答案」核对参考答案。填空与简答 / 计算题均可手动加入错题本或收藏。
+              当前筛选下共 {filtered.length} 题。单选 / 多选 / 判断提交后即时判分；填空题提交后列出你的答案与内置答案自行核对；简答 / 应用 / 算法设计 / 程序题不自动判分，先独立作答，再点「显示答案」核对参考答案。填空与主观题均可手动加入错题本或收藏。
             </p>
           </section>
 

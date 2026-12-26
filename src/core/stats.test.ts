@@ -14,9 +14,9 @@ import {
 } from './stats';
 
 const bank = [
-  { id: 'ch1-001', chapterId: 1, type: 'single', topics: ['补码', '溢出'] },
-  { id: 'ch1-002', chapterId: 1, type: 'judge', topics: ['补码'] },
-  { id: 'ch2-001', chapterId: 2, type: 'multiple', topics: ['Cache'] },
+  { id: 'ch1-001', chapterId: 1, type: 'single', topics: ['时间复杂度', '空间复杂度'] },
+  { id: 'ch1-002', chapterId: 1, type: 'judge', topics: ['时间复杂度'] },
+  { id: 'ch2-001', chapterId: 2, type: 'multiple', topics: ['栈'] },
 ] as Question[];
 
 type LogEntry = StatsSource['answerLog'][number];
@@ -164,7 +164,7 @@ describe('stats.chapterStats', () => {
     const mixedBank = [
       ...bank,
       { id: 'ch1-003', chapterId: 1, type: 'short', topics: ['简答'] },
-      { id: 'ch2-002', chapterId: 2, type: 'calc', topics: ['计算'] },
+      { id: 'ch2-002', chapterId: 2, type: 'applied', topics: ['计算'] },
       { id: 'ch2-003', chapterId: 2, type: 'short', topics: ['简答'] },
     ] as Question[];
     const state = source(
@@ -236,7 +236,7 @@ describe('stats.overview 主观题与填空口径', () => {
     ...bank,
     { id: 'ch1-003', chapterId: 1, type: 'short', topics: ['简答'] },
     { id: 'ch1-004', chapterId: 1, type: 'fill', topics: ['填空'] },
-    { id: 'ch2-002', chapterId: 2, type: 'calc', topics: ['计算'] },
+    { id: 'ch2-002', chapterId: 2, type: 'applied', topics: ['计算'] },
   ] as Question[];
 
   it('看答案与填空进度计入已做题数，正确率只按自动判分题作答记录计算', () => {
@@ -371,8 +371,8 @@ describe('stats.topicStats', () => {
       log('ch2-001', 2, false),
     ]);
     expect(topicStats(state, bank)).toEqual([
-      { topic: '补码', chapterId: 1, attempts: 6, correctAttempts: 3, wrongCount: 3, accuracy: 0.5 },
-      { topic: '溢出', chapterId: 1, attempts: 3, correctAttempts: 1, wrongCount: 2, accuracy: 1 / 3 },
+      { topic: '时间复杂度', chapterId: 1, attempts: 6, correctAttempts: 3, wrongCount: 3, accuracy: 0.5 },
+      { topic: '空间复杂度', chapterId: 1, attempts: 3, correctAttempts: 1, wrongCount: 2, accuracy: 1 / 3 },
     ]);
   });
 

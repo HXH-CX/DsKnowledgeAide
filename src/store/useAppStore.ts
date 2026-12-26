@@ -98,27 +98,16 @@ export interface ActiveRetrySession extends SessionProgress {
 
 export interface AppSettings {
   dailyGoal: DailyGoal;
-  leaderboardOptIn: boolean;
-  leaderboardNickname: string;
 }
 
 export const DEFAULT_SETTINGS: AppSettings = Object.freeze({
   dailyGoal: DEFAULT_DAILY_GOAL,
-  leaderboardOptIn: false,
-  leaderboardNickname: '',
 });
 
 export function normalizeSettings(raw: unknown): AppSettings {
   const source = raw && typeof raw === 'object' ? (raw as Partial<Record<keyof AppSettings, unknown>>) : {};
   const goal = DAILY_GOAL_OPTIONS.find((option) => option === source.dailyGoal) ?? DEFAULT_SETTINGS.dailyGoal;
-  const nickname = typeof source.leaderboardNickname === 'string'
-    ? Array.from(source.leaderboardNickname).slice(0, 12).join('')
-    : DEFAULT_SETTINGS.leaderboardNickname;
-  return {
-    dailyGoal: goal,
-    leaderboardOptIn: source.leaderboardOptIn === true,
-    leaderboardNickname: nickname,
-  };
+  return { dailyGoal: goal };
 }
 
 export interface PersistedState {
@@ -602,7 +591,7 @@ export const useAppStore = create<AppStore>()(
       },
     }),
     {
-      name: 'copknow:v1',
+      name: 'dsknow:v1',
       version: PERSIST_VERSION,
       storage: createJSONStorage(() => localStorage),
       migrate: (persistedState, version) => {

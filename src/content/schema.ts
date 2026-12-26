@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
-export const QUESTION_TYPES = ['single', 'multiple', 'judge', 'fill', 'short', 'calc'] as const;
-export const SUBJECTIVE_TYPES = ['short', 'calc'] as const;
+export const QUESTION_TYPES = ['single', 'multiple', 'judge', 'fill', 'short', 'applied', 'algorithm', 'program'] as const;
+export const SUBJECTIVE_TYPES = ['short', 'applied', 'algorithm', 'program'] as const;
 export const DIFFICULTIES = ['basic', 'intermediate', 'challenge'] as const;
 export const OPTION_KEYS = ['A', 'B', 'C', 'D', 'E', 'F'] as const;
 
@@ -11,7 +11,7 @@ export type Difficulty = (typeof DIFFICULTIES)[number];
 export type OptionKey = (typeof OPTION_KEYS)[number];
 
 export function isSubjectiveType(type: QuestionType): type is SubjectiveType {
-  return type === 'short' || type === 'calc';
+  return (SUBJECTIVE_TYPES as readonly QuestionType[]).includes(type);
 }
 
 export function isFillType(type: QuestionType): type is 'fill' {

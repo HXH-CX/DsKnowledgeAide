@@ -60,11 +60,11 @@ export function HomePage() {
         <div className="flex items-center justify-between gap-5 sm:gap-8">
           <div className="min-w-0">
             <span className="inline-flex rounded-full bg-primary-soft px-3 py-1 text-xs font-medium text-primary">
-              计算机组成原理 · 第六版（白中英、戴志涛）第 1–8 章
+              数据结构 · 严蔚敏（C 语言版）第 1–8 章
             </span>
             <h1 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">期末刷题，一章一章过</h1>
             <p className="mt-2 max-w-[560px] text-[15px] leading-relaxed text-ink-secondary">
-              按章节练习高频考点或组卷模拟考试，单选 / 多选 / 判断即时判分并展示关键步骤与易错点，填空题提交后对照内置答案，简答 / 计算题可自行作答后核对参考答案。错题、收藏与学习记录自动保存在本机浏览器中，无需登录。
+              按章节练习高频考点或组卷模拟考试，单选 / 多选 / 判断即时判分并展示关键步骤与易错点，填空题提交后对照内置答案，简答 / 应用 / 算法设计 / 程序题可自行作答后核对参考答案。错题、收藏与学习记录自动保存在本机浏览器中，无需登录。
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
               <Link

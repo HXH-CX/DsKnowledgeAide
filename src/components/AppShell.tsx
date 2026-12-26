@@ -11,7 +11,6 @@ const NAV_ITEMS = [
   { to: '/favorites', label: '收藏', end: false },
   { to: '/report', label: '学习报告', end: false },
   { to: '/motivation', label: '刷题激励', end: false },
-  { to: '/comments', label: '评论区', end: false },
   { to: '/about', label: '关于', end: false },
 ];
 
@@ -41,7 +40,7 @@ export function AppShell() {
               <BookOpenCheck size={18} />
             </span>
             <span className="truncate text-[15px] font-semibold tracking-tight text-ink sm:text-base">
-              计组刷题助手
+              数据结构刷题助手
             </span>
           </NavLink>
           <nav className="hidden items-center gap-1 lg:flex">

@@ -20,7 +20,7 @@ function resetStore() {
     activeRetry: null,
     activeExam: null,
     examRecords: [],
-    settings: { dailyGoal: 20, leaderboardOptIn: false, leaderboardNickname: '' },
+    settings: { dailyGoal: 20 },
   });
 }
 
@@ -55,7 +55,7 @@ describe('QuestionSearchPage', () => {
     const view = renderSearch();
 
     expect(view.container.textContent).toContain('输入关键词或选择知识点开始搜索');
-    await user.type(screen.getByLabelText('搜索题目关键词'), 'Cache');
+    await user.type(screen.getByLabelText('搜索题目关键词'), '哈夫曼');
     expect(view.container.textContent).toMatch(/共命中 \d+ 题/);
 
     const firstResult = screen.getAllByRole('link').find((link) => link.textContent?.includes('去做这题'));
@@ -64,7 +64,7 @@ describe('QuestionSearchPage', () => {
 
     expect(view.container.textContent).toContain('· 单题练习');
     await user.click(screen.getByRole('link', { name: /返回搜索/ }));
-    expect((screen.getByLabelText('搜索题目关键词') as HTMLInputElement).value).toBe('Cache');
+    expect((screen.getByLabelText('搜索题目关键词') as HTMLInputElement).value).toBe('哈夫曼');
   });
 
   it('无匹配结果时显示空状态并可清空筛选条件', async () => {

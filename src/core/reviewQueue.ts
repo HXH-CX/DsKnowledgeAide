@@ -1,6 +1,6 @@
 import type { Question } from '../content/schema';
 import { isAutoGradedType, isFillType, isSubjectiveType } from '../content/schema';
-import { beijingDayKey } from './commentsRules';
+import { beijingDayKey } from './date';
 import { weakChapters, type StatsSource } from './stats';
 import type { MistakeRecord } from './mistakeBook';
 

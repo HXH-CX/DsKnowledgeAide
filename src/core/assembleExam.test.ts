@@ -101,7 +101,7 @@ describe('assembleExam', () => {
       {
         id: 'ch2-901',
         chapterId: 2,
-        type: 'calc',
+        type: 'applied',
         difficulty: 'basic',
         topics: ['测试'],
         stem: '计算题干',

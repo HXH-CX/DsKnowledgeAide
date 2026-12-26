@@ -9,7 +9,7 @@ import { Badge } from '../components/Badge';
 import { MarkdownView } from '../components/MarkdownView';
 import { cn } from '../lib/cn';
 
-const HOT_KEYWORDS = ['Cache', '补码', '流水线', '中断', '浮点数'];
+const HOT_KEYWORDS = ['二叉树', '哈夫曼', '最短路径', '快速排序', '哈希表'];
 const RESULT_LIMIT = 50;
 
 export function QuestionSearchPage() {
@@ -95,7 +95,7 @@ export function QuestionSearchPage() {
             <input
               value={keyword}
               onChange={(event) => setKeyword(event.target.value)}
-              placeholder="输入关键词，如 Cache、补码、流水线、ch2-010"
+              placeholder="输入关键词，如 二叉树、哈夫曼、最短路径、ch5-001"
               aria-label="搜索题目关键词"
               className="h-11 w-full rounded-btn border border-line bg-surface pl-9 pr-3 text-sm text-ink outline-none transition-colors placeholder:text-ink-secondary focus:border-primary"
             />

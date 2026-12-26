@@ -20,7 +20,6 @@ const ReportPage = lazy(() => import('./pages/ReportPage').then((module) => ({ d
 const ReviewPage = lazy(() => import('./pages/ReviewPage').then((module) => ({ default: module.ReviewPage })));
 const MotivationPage = lazy(() => import('./pages/MotivationPage').then((module) => ({ default: module.MotivationPage })));
 const AboutPage = lazy(() => import('./pages/AboutPage').then((module) => ({ default: module.AboutPage })));
-const CommentsPage = lazy(() => import('./pages/CommentsPage'));
 
 function LazyFallback({ label }: { label: string }) {
   return (
@@ -107,14 +106,6 @@ export function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
-          <Route
-            path="/comments"
-            element={
-              <Suspense fallback={<LazyFallback label="正在加载评论区…" />}>
-                <CommentsPage />
-              </Suspense>
-            }
-          />
         </Route>
       </Routes>
     </HashRouter>

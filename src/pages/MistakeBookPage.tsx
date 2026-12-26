@@ -110,7 +110,7 @@ export function MistakeBookPage() {
         <div>
           <h1 className="text-xl font-semibold sm:text-2xl">错题本</h1>
           <p className="mt-1 text-sm text-ink-secondary">
-            答错的自动判分题（单选 / 多选 / 判断）会自动收录，在错题重练中连续答对 2 次自动移出；填空题与简答 / 计算题不自动判分，可在练习或收藏重练中手动加入，重练时点「我已掌握，移出错题本」移出。可给错题标记错误原因与笔记，并按章节 / 原因 / 知识点筛选后集中重练。
+            答错的自动判分题（单选 / 多选 / 判断）会自动收录，在错题重练中连续答对 2 次自动移出；填空题与主观题不自动判分，可在练习或收藏重练中手动加入，重练时点「我已掌握，移出错题本」移出。可给错题标记错误原因与笔记，并按章节 / 原因 / 知识点筛选后集中重练。
           </p>
         </div>
         <button type="button" onClick={startRetry} disabled={visible.length === 0} className={cn(PRIMARY_BTN, 'w-full shrink-0 whitespace-nowrap sm:w-auto')}>
@@ -145,7 +145,7 @@ export function MistakeBookPage() {
           </div>
           <h2 className="text-lg font-semibold">错题本还是空的</h2>
           <p className="mt-2 text-sm text-ink-secondary">
-            在章节练习或模拟考试中答错的自动判分题会自动收录到这里；填空题与简答 / 计算题可核对答案后手动加入，方便二轮集中回刷。
+            在章节练习或模拟考试中答错的自动判分题会自动收录到这里；填空题与主观题可核对答案后手动加入，方便二轮集中回刷。
           </p>
           <Link to="/practice" className={cn(PRIMARY_BTN, 'mt-5')}>
             去章节练习

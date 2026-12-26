@@ -40,7 +40,7 @@ export function AboutPage() {
   const [cheerIndex, setCheerIndex] = useState(0);
   const stats = [
     { value: `${CHAPTERS.length} 章`, label: '教材章节覆盖' },
-    { value: `${QUESTIONS.length} 题`, label: '单选 / 判断 / 填空 / 简答 / 计算' },
+    { value: `${QUESTIONS.length} 题`, label: '单选 / 多选 / 判断 / 填空 / 主观题' },
     { value: '0', label: '注册与登录' },
     { value: '本机', label: '学习数据仅存浏览器' },
   ];
@@ -54,12 +54,12 @@ export function AboutPage() {
               <Info size={13} />
               关于本站
             </span>
-            <h1 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">关于计组刷题助手</h1>
+            <h1 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">关于数据结构刷题助手</h1>
             <p className="mt-2 max-w-[600px] text-[15px] leading-relaxed text-ink-secondary">
               把期末复习拆成一道道可以搞定的小题。
             </p>
             <div className="mt-5 flex flex-wrap gap-2 text-xs text-ink-secondary">
-              <span className="rounded-full border border-line bg-bg px-3 py-1">计算机组成原理 · 第六版</span>
+              <span className="rounded-full border border-line bg-bg px-3 py-1">数据结构 · 严蔚敏（C 语言版）</span>
               <span className="rounded-full border border-line bg-bg px-3 py-1">纯前端静态 SPA</span>
               <span className="rounded-full border border-line bg-bg px-3 py-1">桌面 / 手机自适应</span>
             </div>
@@ -107,7 +107,7 @@ export function AboutPage() {
             <Lightbulb size={20} className="text-primary" />
             给复习中的你
           </h2>
-          <p className="mt-1 text-sm text-ink-secondary">几句来自计组知识点的土味鼓励，学累了就抬头看一眼。</p>
+          <p className="mt-1 text-sm text-ink-secondary">几句来自数据结构知识点的土味鼓励，学累了就抬头看一眼。</p>
         </div>
         <div className="mb-4 flex flex-col gap-3 rounded-card border border-line bg-primary-soft px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5">
           <div className="flex min-w-0 items-start gap-3">
@@ -143,7 +143,7 @@ export function AboutPage() {
         <div className="mb-4">
           <h2 className="flex items-center gap-2 text-lg font-semibold">
             <Coffee size={20} className="text-primary" />
-            机房小故事
+            算法小故事
           </h2>
           <p className="mt-1 text-sm text-ink-secondary">纯属虚构；如有雷同，一定是知识点太难记了。</p>
         </div>
@@ -164,7 +164,7 @@ export function AboutPage() {
         <div className="mb-4">
           <h2 className="flex items-center gap-2 text-lg font-semibold">
             <BookMarked size={20} className="text-primary" />
-            计组冷知识
+            数据结构冷知识
           </h2>
           <p className="mt-1 text-sm text-ink-secondary">一些看起来像彩蛋、考试却可能真的用得到的知识点。</p>
         </div>
@@ -184,7 +184,7 @@ export function AboutPage() {
         <div className="mb-4">
           <h2 className="flex items-center gap-2 text-lg font-semibold">
             <Coffee size={20} className="text-primary" />
-            计组黑话翻译器
+            数据结构黑话翻译器
           </h2>
           <p className="mt-1 text-sm text-ink-secondary">考场上要写正经定义，生活里不妨偶尔用大白话记一记。</p>
         </div>
@@ -267,9 +267,9 @@ function PersonaQuiz() {
       <div className="mb-4">
         <h2 className="flex items-center gap-2 text-lg font-semibold">
           <Brain size={20} className="text-primary" />
-          你是哪种计组复习人格？
+          你是哪种数据结构复习人格？
         </h2>
-        <p className="mt-1 text-sm text-ink-secondary">三道小题，看看你的复习风格偏向哪一种处理器；纯属娱乐，不记入学习数据。</p>
+        <p className="mt-1 text-sm text-ink-secondary">三道小题，看看你的复习风格偏向哪一种数据结构；纯属娱乐，不记入学习数据。</p>
       </div>
       <div className="space-y-5">
         {PERSONA_QUESTIONS.map((item, questionIndex) => (

@@ -1,5 +1,5 @@
 {
-  "name": "copknowledgeaide",
+  "name": "dsknowledgeaide",
   "private": true,
   "version": "0.1.0",
   "license": "MIT",
@@ -11,8 +11,7 @@
     "test": "vitest run",
     "validate:bank": "tsx scripts/validate-bank.mjs",
     "audit:bank": "tsx scripts/audit-bank.mjs",
-    "verify": "npm run validate:bank && npm run audit:bank && npm run test && npm run build",
-    "dev:comments": "node dev/comments-local-server.mjs"
+    "verify": "npm run validate:bank && npm run audit:bank && npm run test && npm run build"
   },
   "dependencies": {
     "katex": "^0.16.11",

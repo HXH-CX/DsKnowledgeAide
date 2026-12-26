@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { QUESTIONS, loadAllQuestions } from '../content';
 import { isAutoGradedType } from '../content/schema';
-import { beijingDayKey } from '../core/commentsRules';
+import { beijingDayKey } from '../core/date';
 import { useAppStore } from '../store/useAppStore';
 import { ReviewPage } from './ReviewPage';
 
@@ -21,7 +21,7 @@ function resetStore() {
     activeRetry: null,
     activeExam: null,
     examRecords: [],
-    settings: { dailyGoal: 20, leaderboardOptIn: false, leaderboardNickname: '' },
+    settings: { dailyGoal: 20 },
   });
 }
 

@@ -18,7 +18,7 @@ function resetStore() {
     activeRetry: null,
     activeExam: null,
     examRecords: [],
-    settings: { dailyGoal: 20, leaderboardOptIn: false, leaderboardNickname: '' },
+    settings: { dailyGoal: 20 },
   });
 }
 
@@ -37,7 +37,7 @@ afterEach(() => {
 
 describe('SubjectiveCard', () => {
   it('AI 推导题目显示提示徽标', () => {
-    const question = getQuestionById('ch2-063');
+    const question = getQuestionById('ch2-120');
     if (!question) return;
     render(<SubjectiveCard question={{ ...question, aiDerived: true }} />);
     expect(screen.getByText('AI 推导答案，仅供参考')).toBeTruthy();
@@ -45,7 +45,7 @@ describe('SubjectiveCard', () => {
 
   it('显示答案后渲染参考答案并记录看答案进度，再次点击可收起', async () => {
     const user = userEvent.setup();
-    const question = getQuestionById('ch2-063');
+    const question = getQuestionById('ch2-120');
     expect(question?.type).toBe('short');
     if (!question) return;
     const onReveal = vi.fn();
@@ -54,19 +54,19 @@ describe('SubjectiveCard', () => {
     expect(screen.getByText(question.stem)).toBeTruthy();
 
     await user.click(screen.getByRole('button', { name: '显示答案' }));
-    expect(screen.getByText(/结果的双符号位判断/)).toBeTruthy();
+    expect(screen.getByText(/线性起点/)).toBeTruthy();
     expect(screen.getByRole('button', { name: '收起答案' })).toBeTruthy();
     expect(onReveal).toHaveBeenCalledWith(question.id);
     expect(useAppStore.getState().subjectiveViewed[question.id]).toBeTypeOf('number');
 
     await user.click(screen.getByRole('button', { name: '收起答案' }));
-    expect(screen.queryByText(/结果的双符号位判断/)).toBeNull();
+    expect(screen.queryByText(/线性起点/)).toBeNull();
     expect(screen.getByRole('button', { name: '显示答案' })).toBeTruthy();
   });
 
   it('支持手动加入/移出错题本与收藏', async () => {
     const user = userEvent.setup();
-    const question = getQuestionById('ch2-063');
+    const question = getQuestionById('ch2-120');
     if (!question) return;
 
     render(<SubjectiveCard question={question} />);
@@ -85,7 +85,7 @@ describe('SubjectiveCard', () => {
 
   it('错题重练模式提供「我已掌握，移出错题本」并回调 onMaster', async () => {
     const user = userEvent.setup();
-    const question = getQuestionById('ch2-063');
+    const question = getQuestionById('ch2-120');
     if (!question) return;
     useAppStore.setState({
       mistakes: {

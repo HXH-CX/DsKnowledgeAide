@@ -22,7 +22,9 @@ export function judge(question: GradableQuestion, userAnswer: UserAnswer): boole
       return typeof userAnswer === 'boolean' && userAnswer === question.answer;
     case 'fill':
     case 'short':
-    case 'calc':
+    case 'applied':
+    case 'algorithm':
+    case 'program':
       return false;
   }
 }
@@ -39,7 +41,9 @@ export function formatUserAnswer(question: Pick<Question, 'type'>, userAnswer: U
     case 'fill':
       return typeof userAnswer === 'string' && userAnswer.trim() ? userAnswer.trim() : '未作答';
     case 'short':
-    case 'calc':
+    case 'applied':
+    case 'algorithm':
+    case 'program':
       return '未作答';
   }
 }

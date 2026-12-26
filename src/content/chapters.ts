@@ -6,14 +6,14 @@ export interface Chapter {
 }
 
 export const CHAPTERS: Chapter[] = [
-  { id: 1, label: '第一章', title: '计算机系统概论', description: '计算机系统组成、冯·诺依曼结构与主要性能指标' },
-  { id: 2, label: '第二章', title: '运算方法和运算器', description: '机器码表示、补码运算、溢出判断与 IEEE 754 浮点数' },
-  { id: 3, label: '第三章', title: '多层次的存储器', description: 'SRAM/DRAM、主存容量与地址计算、Cache 映射与刷新' },
-  { id: 4, label: '第四章', title: '指令系统', description: '指令格式、寻址方式与有效地址计算' },
-  { id: 5, label: '第五章', title: '中央处理器', description: 'CPU 组成、控制器、微程序与流水线' },
-  { id: 6, label: '第六章', title: '总线', description: '总线分类与特性、总线带宽与通信方式' },
-  { id: 7, label: '第七章', title: '外存与I/O设备', description: '显示器、磁盘存储器及 I/O 设备' },
-  { id: 8, label: '第八章', title: '输入输出系统', description: '中断、DMA、通道与 I/O 控制方式' },
+  { id: 1, label: '第一章', title: '绪论', description: '数据结构基本概念、逻辑结构与存储结构、算法与复杂度分析' },
+  { id: 2, label: '第二章', title: '线性表', description: '顺序表、单链表、双链表、循环链表及基本操作' },
+  { id: 3, label: '第三章', title: '栈和队列', description: '栈与队列的实现、表达式求值、递归与循环队列' },
+  { id: 4, label: '第四章', title: '串、数组与广义表', description: '串的模式匹配、数组压缩存储与广义表' },
+  { id: 5, label: '第五章', title: '树与二叉树', description: '二叉树遍历、线索二叉树、哈夫曼树与树和森林' },
+  { id: 6, label: '第六章', title: '图', description: '图的存储与遍历、最小生成树、最短路径与拓扑排序' },
+  { id: 7, label: '第七章', title: '查找', description: '顺序查找、折半查找、二叉排序树、平衡树与哈希表' },
+  { id: 8, label: '第八章', title: '排序', description: '插入、交换、选择、归并、基数排序与复杂度比较' },
 ];
 
 export function getChapterById(chapterId: number): Chapter | undefined {
