@@ -9,10 +9,12 @@ import {
   Coffee,
   Database,
   Dices,
+  ExternalLink,
   GraduationCap,
   HeartHandshake,
   Info,
   Lightbulb,
+  Link2,
   Quote,
   RefreshCw,
   Sparkles,
@@ -24,6 +26,7 @@ import {
   ABOUT_INTRO,
   CHEER_LINES,
   CREATORS,
+  FRIEND_LINKS,
   FUN_FACTS,
   FUNNY_STORIES,
   GLOSSARY_JOKES,
@@ -100,6 +103,41 @@ export function AboutPage() {
           items={TESTER_TRIBUTES}
         />
       </div>
+
+      <section className="mt-7">
+        <div className="mb-4">
+          <h2 className="flex items-center gap-2 text-lg font-semibold">
+            <Link2 size={20} className="text-primary" />
+            友情链接
+          </h2>
+          <p className="mt-1 text-sm text-ink-secondary">几个同样认真做内容的小站，复习累了可以换个脑子逛逛。</p>
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+          {FRIEND_LINKS.map((link) => (
+            <a
+              key={link.url}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col rounded-card border border-line bg-surface p-5 shadow-card transition-colors hover:border-primary"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <h3 className="text-[15px] font-semibold leading-6 text-ink transition-colors group-hover:text-primary">
+                  {link.name}
+                </h3>
+                <ExternalLink size={15} className="mt-1 shrink-0 text-ink-secondary transition-colors group-hover:text-primary" />
+              </div>
+              <span className="mt-2 inline-flex w-fit rounded-full bg-primary-soft px-2.5 py-1 text-[11px] font-medium text-primary">
+                {link.tag}
+              </span>
+              <p className="mt-3 flex-1 text-sm leading-6 text-ink-secondary">{link.desc}</p>
+              <span className="mt-4 truncate border-t border-line pt-3 text-xs text-ink-secondary">
+                {link.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
 
       <section className="mt-7">
         <div className="mb-4">
