@@ -8,7 +8,7 @@
 ![Vite 5](https://img.shields.io/badge/Vite-5-646cff)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06b6d4)
-![Vitest](https://img.shields.io/badge/Vitest-121_tests-6da55f)
+![Vitest](https://img.shields.io/badge/Vitest-122_tests-6da55f)
 
 面向《数据结构》（严蔚敏《数据结构（C语言版）》，第 1–8 章）期末复习的刷题 Web 应用（桌面端优先，并适配手机 / 平板）。**1065 道题**覆盖章节练习、模拟考试、每日复习、错题本、收藏、学习报告、题目搜索与刷题激励。
 
@@ -45,7 +45,7 @@
 - **本地优先与数据可迁移**：学习数据与设置保存在 `localStorage`（`dsknow:v1`，schema `version: 7`），支持 JSON 导出 / 导入（兼容 v1–v6 旧备份）与一键清空；学习报告、首页统计、每日复习队列、每日打卡、连续天数与成就均为实时派生，不存冗余指标。
 - **刷题激励（零后端）**：每日有效刷题去重统计、每日目标 10/20/30/50 可切换、连续打卡与近 7 天记录、17 个纯派生成就徽章，全部离线可用、不上传任何数据。
 - **桌面与手机都可用**：桌面端 ≥1280px 保持双栏与完整导航；窄屏自动切换为汉堡菜单与单列布局，宽表格在卡片内横向滚动；触屏隐藏键盘快捷键提示，小屏表单 16px 字号避免 iOS 自动缩放。
-- **工程化保障**：核心算法全部收敛在 `src/core/` 纯函数中；121 条 Vitest 测试、题库 Zod 校验脚本、内容审计脚本、统一 `npm run verify` 入口与 GitHub Actions CI；首页保持同步首屏，其余路由页面与 Markdown/KaTeX 渲染均按需懒加载。
+- **工程化保障**：核心算法全部收敛在 `src/core/` 纯函数中；122 条 Vitest 测试、题库 Zod 校验脚本、内容审计脚本、统一 `npm run verify` 入口与 GitHub Actions CI；首页保持同步首屏，其余路由页面与 Markdown/KaTeX 渲染均按需懒加载。
 
 ## 界面预览
 
@@ -69,7 +69,11 @@
 | --- | --- |
 | ![移动端章节练习](docs/screenshots/mobile-practice.png) | ![移动端刷题激励](docs/screenshots/mobile-motivation.png) |
 
-> 错题本、每日复习、收藏、题目搜索、刷题激励与关于页可在[线上站点](https://ds-ka.traesite.cn)直接体验。
+| 友情链接（桌面端） | 友情链接（移动端 390px） |
+| --- | --- |
+| ![友情链接（桌面端）](docs/screenshots/links.png) | ![友情链接（移动端）](docs/screenshots/mobile-links.png) |
+
+> 错题本、每日复习、收藏、题目搜索、刷题激励、友情链接与关于页可在[线上站点](https://ds-ka.traesite.cn)直接体验。
 
 ## 功能详解
 
@@ -117,9 +121,14 @@
 - 有效刷题按北京时间自然日去重统计（当天做过的不同题目，自动判分题作答、填空提交、主观题看答案各计 1 道）；每日目标 10 / 20 / 30 / 50 道（默认 20）可切换并持久化。
 - 所有数值由本机记录实时派生，不落盘、不上传。
 
+### 友情链接
+
+- 顶部导航「友情链接」进入 `/links`（页面独立懒加载），与首页、章节练习等导航入口同级；移动端汉堡菜单同样展示。
+- 收录三个外部站点卡片（名称、标签、简介与域名），点击在新窗口打开；关于页不再重复展示。
+
 ### 移动端适配
 
-- 顶部导航在 `<1024px` 折叠为汉堡菜单，点击入口、切换路由或按 Esc 自动收起。
+- 顶部导航在 `<1024px` 折叠为 3×3 九项汉堡菜单，点击入口、切换路由或按 Esc 自动收起。
 - 各页面网格随屏宽从 4 / 3 / 2 列收敛为手机单列或两列；模拟考试答题卡在 `<1024px` 改为正文下方单列；宽表格在卡片内横向滚动。
 - 小屏隐藏键盘快捷键提示（外接键盘仍可用）；`<640px` 表单控件保持 16px、长公式不撑破卡片。
 
@@ -182,16 +191,16 @@ npm run preview        # 预览构建产物（默认 http://localhost:4173）
 | `npm run dev` | Vite 开发服务器 |
 | `npm run build` | `tsc --noEmit` + 生产构建，输出 `dist/`（`base: './'`） |
 | `npm run preview` | 本地预览构建产物 |
-| `npm run test` | Vitest 单测 + 组件测试（121 条） |
+| `npm run test` | Vitest 单测 + 组件测试（122 条） |
 | `npm run validate:bank` | 校验 1065 题字段联动、id 唯一性并输出分布 |
 | `npm run audit:bank` | 题库内容审计（公式 / 提示 / 答案引用 / 重复题干） |
 | `npm run verify` | 本地与 CI 的统一验收入口 |
 
 ## 测试与质量保障
 
-- **`npm run test`：121 条 Vitest 测试（27 个测试文件）**
+- **`npm run test`：122 条 Vitest 测试（28 个测试文件）**
   - 核心逻辑：自动判分（多选、填空 / 主观题不判分）、组卷配额、考试摘要、错题状态机、统计口径（近 7 天趋势与题型正确率）、刷题激励（北京时间去重、目标回退、连续打卡、成就）、每日复习队列与薄弱章专项、章节练习范围筛选、题目搜索与知识点聚合、规则版助手、重练会话恢复、备份导入（v7 与 v1–v6 兼容及体积 / 数量上限）。
-  - 组件与页面：`MarkdownView`（KaTeX 与 XSS 清理）、`QuestionRunner`（即时判分、答错默认折叠、填空对照、快捷键、答题卡跳题）、`QuestionCard` / `SubjectiveCard`、`App`（题库按需加载）、`HomePage`、`ReviewPage`、`MistakeBookPage`、`MistakeRetryPage`、`useAppStore`、`AboutPage`、`PracticePage`、`QuestionSearchPage`、`MotivationPage` 与 `AppShell`。
+  - 组件与页面：`MarkdownView`（KaTeX 与 XSS 清理）、`QuestionRunner`（即时判分、答错默认折叠、填空对照、快捷键、答题卡跳题）、`QuestionCard` / `SubjectiveCard`、`App`（题库按需加载）、`HomePage`、`ReviewPage`、`MistakeBookPage`、`MistakeRetryPage`、`useAppStore`、`AboutPage`、`LinksPage`、`PracticePage`、`QuestionSearchPage`、`MotivationPage` 与 `AppShell`。
 - **`npm run validate:bank`**：用 Zod 校验全部题目字段联动与 id 唯一性，并输出各章题量、题型、难度与知识点分布。
 - **`npm run audit:bank`**：检查全库 KaTeX 公式解析、未配对 `$`（忽略代码块 / 行内代码中的 `$`）、占位 / 样板文案、单选 hint 剧透、答案引用、判断题结论与重复题干（题干 + 选项联合判重）。
 - **`npm run verify`**：校验题库 → 内容审计 → 全部测试 → 类型检查与构建；GitHub Actions（`.github/workflows/ci.yml`）在 push / PR 到 `main` 时自动执行。
@@ -205,11 +214,11 @@ public/images/              题目配图（67 张，本地化引用）
 scripts/validate-bank.mjs   题库校验与分布统计脚本
 scripts/audit-bank.mjs      题库内容审计脚本（KaTeX / 提示 / 答案引用 / 重复题干）
 .github/workflows/ci.yml    GitHub Actions：npm run verify
-src/content/                章节配置、题目 Schema、标签、关于页文案与题库（bank/ch1..8.json）
+src/content/                章节配置、题目 Schema、标签、关于页文案、友情链接数据与题库（bank/ch1..8.json）
 src/core/                   纯函数业务逻辑（grading / assembleExam / examHistory / mistakeBook / searchQuestions / stats / tutor / motivation / reviewQueue / practiceFilter / date）
 src/store/                  Zustand 持久化 store（version 7，含错题元信息与 settings）
 src/components/             通用组件（QuestionRunner / SubjectiveCard / LayeredHint / QuestionCard / ExplanationPanel / AppShell 等）
-src/pages/                  路由页面（首页 / 今日复习 / 章节 / 练习 / 题目搜索 / 单题练习 / 考试 / 错题本 / 收藏 / 报告 / 刷题激励 / 关于）
+src/pages/                  路由页面（首页 / 今日复习 / 章节 / 练习 / 题目搜索 / 单题练习 / 考试 / 错题本 / 收藏 / 报告 / 刷题激励 / 友情链接 / 关于）
 src/hooks/ src/lib/         辅助 hooks 与工具（备份校验、格式化等）
 ```
 
@@ -281,6 +290,7 @@ npx serve dist     # 或使用任意静态服务器
 
 ## 更新日志
 
+- **2026-12-26 · 友情链接独立页面**：新增 `/links` 独立页面并在顶部导航加入「友情链接」入口（与首页、章节练习同级；移动端 3×3 九项菜单），关于页原友情链接区块移除；补充友情链接桌面端与移动端截图。
 - **2026-12-26 · README 界面预览**：补充桌面端与移动端界面截图（`docs/screenshots/`）。
 - **2026-12-26 · 站点公开访问**：线上站点开放公开访问，访问域名更新为 https://ds-ka.traesite.cn 。
 - **2026-12-26 · 构建告警修复**：修正学习报告导出文件名正则，避免 Tailwind 扫描器误识别为工具类导致的 CSS 压缩告警。
