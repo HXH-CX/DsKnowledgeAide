@@ -24,4 +24,22 @@ export const FRIEND_LINKS: FriendLink[] = [
     tag: '可视化学习',
     desc: '用交互动画演示顺序表、链表、栈、队列、树、图与排序等结构，伪代码同步高亮，配合刷题把过程看明白。',
   },
+  {
+    name: 'DsKnowledgeAide · GitHub',
+    url: 'https://github.com/HXH-CX/DsKnowledgeAide',
+    tag: '开源仓库',
+    desc: '本项目 GitHub 仓库：源代码、题库与更新日志，欢迎 Star 与反馈。',
+  },
+  {
+    name: 'DsKnowledgeAide · Gitee',
+    url: 'https://gitee.com/crunchy-sucking-tubes/ds-knowledge-aide',
+    tag: '开源仓库',
+    desc: 'Gitee 镜像仓库，国内访问更顺畅，与 GitHub 保持同步更新。',
+  },
+  {
+    name: 'DsKnowledgeAide · AtomGit',
+    url: 'https://atomgit.com/2602_95337256/DsKnowledgeAide',
+    tag: '开源仓库',
+    desc: 'AtomGit 镜像仓库，提供第三个代码访问入口。',
+  },
 ];
