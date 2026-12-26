@@ -1,5 +1,8 @@
 # 数据结构刷题助手（DsKnowledgeAide）
 
+在线体验：**https://ds-ka.traesite.cn**
+
+[![Online Demo](https://img.shields.io/badge/在线体验-ds--ka.traesite.cn-2563eb)](https://ds-ka.traesite.cn)
 [![CI](https://img.shields.io/github/actions/workflow/status/HXH-CX/DsKnowledgeAide/ci.yml)](https://github.com/HXH-CX/DsKnowledgeAide/actions/workflows/ci.yml)
 ![React 18](https://img.shields.io/badge/React-18-149eca)
 ![Vite 5](https://img.shields.io/badge/Vite-5-646cff)
@@ -206,6 +209,8 @@ npm run preview    # 本地快速验证构建产物
 npx serve dist     # 或使用任意静态服务器
 ```
 
+线上版本托管于 TRAE 网点：https://ds-ka.traesite.cn 。
+
 ## 验收对照（A1–A16）
 
 | 编号 | 验收项 | 状态 |
@@ -251,6 +256,7 @@ npx serve dist     # 或使用任意静态服务器
 
 ## 更新日志
 
+- **2026-12-26 · 站点公开访问**：线上站点开放公开访问，访问域名更新为 https://ds-ka.traesite.cn 。
 - **2026-12-26 · 构建告警修复**：修正学习报告导出文件名正则，避免 Tailwind 扫描器误识别为工具类导致的 CSS 压缩告警。
 - **2026-12-26 · 学科迁移：计算机组成原理 → 数据结构**：题库整体替换为数据结构 1065 题（8 章，新增应用题 / 算法设计题 / 程序题，移除计算题）；移除评论区与每周匿名排行榜（及 Supabase / Edge Function / 本地 fake 后端 / 相关测试）；站点品牌、章节、关于页、文案与本地存储键（`dsknow:v1`）切换为数据结构主题；67 张配图本地化；题库字段统一补全并重新审计。
 - **2026-12-25 · 性能：路由懒加载**：首页保留同步首屏，其余页面按需加载并带加载态；Markdown/KaTeX 拆为独立按需 chunk。
